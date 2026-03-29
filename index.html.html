@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meal Planner">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Family Meal Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F3EE;
+  --card: #FFFFFF;
+  --ink: #1A1714;
+  --ink2: #6B6560;
+  --ink3: #A8A29E;
+  --border: #E8E2DA;
+  --rohan: #2563EB;
+  --rohan-bg: #EFF6FF;
+  --rohan-border: #BFDBFE;
+  --divya: #7C3AED;
+  --divya-bg: #F5F3FF;
+  --divya-border: #DDD6FE;
+  --mahaen: #059669;
+  --mahaen-bg: #ECFDF5;
+  --mahaen-border: #A7F3D0;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  padding-bottom: calc(160px + var(--safe-bot));
+  -webkit-text-size-adjust: 100%;
+}
+
+/* HEADER */
+.header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: calc(16px + var(--safe-top)) 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+}
+.app-name {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+.app-name span { color: var(--rohan); }
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 4px 10px 4px 4px;
+}
+.wbtn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card);
+  color: var(--ink2);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.wbtn:active { transform: scale(0.92); }
+.week-lbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* PERSON TABS */
+.person-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 20px 14px;
+}
+.person-strip::-webkit-scrollbar { display: none; }
+.ptab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink3);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ptab .av {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  background: var(--ink3);
+}
+.ptab.p-all { border-color: var(--ink); background: var(--ink); color: #fff; }
+.ptab.p-all .av { background: rgba(255,255,255,0.25); }
+.ptab.on-r { border-color: var(--rohan); background: var(--rohan-bg); color: var(--rohan); }
+.ptab.on-r .av { background: var(--rohan); }
+.ptab.on-d { border-color: var(--divya); background: var(--divya-bg); color: var(--divya); }
+.ptab.on-d .av { background: var(--divya); }
+.ptab.on-m { border-color: var(--mahaen); background: var(--mahaen-bg); color: var(--mahaen); }
+.ptab.on-m .av { background: var(--mahaen); }
+
+/* CAT BAR */
+.cat-bar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-bar::-webkit-scrollbar { display: none; }
+.ctab {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink3);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ctab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* CONTENT */
+.content { padding: 16px 20px 8px; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sdot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.slbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  flex: 1;
+}
+.scnt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink3);
+}
+
+/* MEAL CARDS */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.mcard {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 80px;
+  transition: transform 0.1s;
+}
+.mcard:active { transform: scale(0.96); }
+.mcard.on-r { background: var(--rohan-bg); border-color: var(--rohan); }
+.mcard.on-d { background: var(--divya-bg); border-color: var(--divya); }
+.mcard.on-m { background: var(--mahaen-bg); border-color: var(--mahaen); }
+.mcheck {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+}
+.mcard.on-r .mcheck { background: var(--rohan); border-color: var(--rohan); }
+.mcard.on-d .mcheck { background: var(--divya); border-color: var(--divya); }
+.mcard.on-m .mcheck { background: var(--mahaen); border-color: var(--mahaen); }
+.tick { display: none; }
+.mcard.on-r .tick, .mcard.on-d .tick, .mcard.on-m .tick { display: block; }
+.mname {
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.mcard.on-r .mname { color: var(--rohan); }
+.mcard.on-d .mname { color: var(--divya); }
+.mcard.on-m .mname { color: var(--mahaen); }
+.msub {
+  font-size: 10.5px;
+  color: var(--ink3);
+  line-height: 1.45;
+}
+.mcard.on-r .msub { color: #93C5FD; }
+.mcard.on-d .msub { color: #C4B5FD; }
+.mcard.on-m .msub { color: #6EE7B7; }
+
+.divider { height: 1px; background: var(--border); margin: 4px 0 20px; }
+
+/* EXTRAS */
+.extras-box {
+  background: var(--card);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.extras-lbl {
+  font-family: 'Nunito', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 10px;
+}
+.extras-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.extras-input {
+  flex: 1;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  -webkit-appearance: none;
+}
+.extras-input:focus { border-color: var(--ink2); }
+.add-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.add-btn:active { opacity: 0.8; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px 5px 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.chip-rm {
+  background: none;
+  border: none;
+  color: var(--ink3);
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* BOTTOM BAR */
+.bottom {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 12px 20px calc(12px + var(--safe-bot));
+}
+.count-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink3);
+  text-align: center;
+  margin-bottom: 10px;
+}
+.count-lbl b { color: var(--ink); font-weight: 800; }
+
+/* LIST PREVIEW */
+.list-preview {
+  background: var(--bg);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  margin-bottom: 10px;
+  font-family: 'Nunito Sans', sans-serif;
+  display: none;
+}
+.list-preview.visible {
+  display: block;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.copy-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 14px;
+  border: none;
+  background: var(--ink);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: -0.2px;
+  -webkit-appearance: none;
+  transition: background 0.2s;
+}
+.copy-btn:active { opacity: 0.88; transform: scale(0.99); }
+.copy-btn.off { background: var(--border); color: var(--ink3); }
+.copy-btn.copied { background: var(--mahaen); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <div class="app-name">family<span>.</span>meals</div>
+    <div class="week-nav">
+      <button class="wbtn" id="prev-wk">&#8249;</button>
+      <span class="week-lbl" id="week-lbl"></span>
+      <button class="wbtn" id="next-wk">&#8250;</button>
+    </div>
+  </div>
+  <div class="person-strip">
+    <button class="ptab p-all" data-p="all"><span class="av">★</span> Everyone</button>
+    <button class="ptab" data-p="r"><span class="av">R</span> Rohan</button>
+    <button class="ptab" data-p="d"><span class="av">D</span> Divya</button>
+    <button class="ptab" data-p="m"><span class="av">M</span> Mahaen</button>
+  </div>
+</div>
+
+<div class="cat-bar" id="cat-bar"></div>
+<div class="content" id="content"></div>
+
+<div class="bottom">
+  <div class="count-lbl" id="count-lbl">Tap meals to build your list</div>
+  <div class="list-preview" id="list-preview"></div>
+  <button class="copy-btn off" id="copy-btn">Copy shopping list</button>
+</div>
+
+<script>
+var DATA = {
+  r: {
+    breakfast: [
+      { name:"Chocolate brioche", sub:"Coles", ing:[{i:"Chocolate brioche loaf – Coles",a:"bakery",k:"choc brioche"}] },
+      { name:"Yoghurt pouch", sub:"Aldi", ing:[{i:"Yoghurt pouches – Aldi",a:"dairy",k:"yoghurt pouches"}] },
+      { name:"Mini pancakes", sub:"Coles frozen", ing:[{i:"Mini pancakes – Coles frozen section",a:"frozen",k:"mini pancakes"}] },
+      { name:"Eggs", sub:"boiled or scrambled", ing:[{i:"Eggs x 1 dozen",a:"eggs",k:"eggs"}] }
+    ],
+    dinner: [
+      { name:"Egg noodle stir-fry", sub:"pork mince", ing:[
+        {i:"Carrots x 1 bag",a:"produce",k:"carrots"},{i:"Garlic – Australian grown",a:"produce",k:"garlic"},
+        {i:"Pork mince x 500g free range",a:"meat",k:"pork mince"},{i:"Dry egg noodles – Hanaromart",a:"dry",k:"egg noodles"},
+        {i:"Frozen spinach x 1 bag",a:"frozen",k:"frozen spinach"}
+      ]},
+      { name:"Pasta bolognese", sub:"lamb mince", ing:[
+        {i:"Carrots x 1 bag",a:"produce",k:"carrots"},{i:"Zucchini x 1",a:"produce",k:"zucchini"},
+        {i:"Brown onion x 1",a:"produce",k:"brown onion"},{i:"Lamb mince x 500g free range",a:"meat",k:"lamb mince"},
+        {i:"Pulse pasta (chickpea) x 1 box",a:"dry",k:"pulse pasta"},{i:"Organic passata x 1 bottle",a:"dry",k:"passata"}
+      ]},
+      { name:"Claypot chicken", sub:"slow cooker", ing:[
+        {i:"Garlic – Australian grown",a:"produce",k:"garlic"},{i:"Ginger x 1 knob (fresh)",a:"produce",k:"ginger"},
+        {i:"Shiitake mushrooms x 1 pack",a:"produce",k:"shiitake"},{i:"Chicken thigh x 450g organic",a:"meat",k:"chicken thigh"},
+        {i:"Jasmine rice x 1 bag",a:"dry",k:"jasmine rice"}
+      ]},
+      { name:"Chicken curry", sub:"with potatoes", ing:[
+        {i:"Red onion x 1",a:"produce",k:"red onion"},{i:"Potatoes x 2",a:"produce",k:"potatoes"},
+        {i:"Garlic – Australian grown",a:"produce",k:"garlic"},{i:"Ginger x 1 knob (fresh)",a:"produce",k:"ginger"},
+        {i:"Curry leaves x 1 bunch",a:"produce",k:"curry leaves"},{i:"Chicken thigh x 450g organic",a:"meat",k:"chicken thigh"}
+      ]},
+      { name:"Steamed chicken", sub:"air fryer + rice", ing:[
+        {i:"Garlic – Australian grown",a:"produce",k:"garlic"},{i:"Ginger x 1 knob (fresh)",a:"produce",k:"ginger"},
+        {i:"Shiitake mushrooms x 1 pack",a:"produce",k:"shiitake"},{i:"Chicken thigh x 450g organic",a:"meat",k:"chicken thigh"},
+        {i:"Jasmine rice x 1 bag",a:"dry",k:"jasmine rice"}
+      ]},
+      { name:"Steamed egg + pork", sub:"with rice", ing:[
+        {i:"Eggs x 1 dozen",a:"eggs",k:"eggs"},{i:"Pork mince x 500g free range",a:"meat",k:"pork mince"},
+        {i:"Jasmine rice x 1 bag",a:"dry",k:"jasmine rice"}
+      ]}
+    ],
+    snacks: [
+      { name:"Frozen berries", sub:"any variety", ing:[{i:"Frozen berries x 1 bag",a:"frozen",k:"frozen berries"}] },
+      { name:"Seasonal fruit", sub:"pick what looks good", ing:[{i:"Seasonal fruit – pick what looks good",a:"produce",k:"seasonal fruit"}] },
+      { name:"Eggs", sub:"boiled or scrambled", ing:[{i:"Eggs x 1 dozen",a:"eggs",k:"eggs"}] },
+      { name:"Cheese strings", sub:"Aldi", ing:[{i:"Cheese strings – Aldi",a:"dairy",k:"cheese strings"}] }
+    ]
+  },
+  d: {
+    breakfast: [
+      { name:"Sweet potato", sub:"roasted or mashed", ing:[{i:"Sweet potato x 2",a:"produce",k:"sweet potato"}] },
+      { name:"Kimchi", sub:"fermented", ing:[{i:"Kimchi x 1 jar",a:"dry",k:"kimchi"}] },
+      { name:"Eggs", sub:"any style", ing:[{i:"Eggs x 1 dozen",a:"eggs",k:"eggs"}] }
+    ]
+  },
+  m: {
+    blw: [
+      { name:"ABC chicken soup", sub:"carrot, corn, wings", ing:[
+        {i:"Carrots x 1 bag",a:"produce",k:"carrots"},{i:"Corn cobs x 2",a:"produce",k:"corn cobs"},
+        {i:"Chicken wings x 500g",a:"meat",k:"chicken wings"}
+      ]},
+      { name:"Lamb cutlets", sub:"simple + iron-rich", ing:[{i:"Lamb cutlets x 4",a:"meat",k:"lamb cutlets"}] },
+      { name:"Lamb kofta", sub:"grass fed mince", ing:[
+        {i:"Lamb mince x 500g grass fed",a:"meat",k:"lamb mince"},{i:"Fresh parsley x 1 bunch",a:"produce",k:"parsley"}
+      ]},
+      { name:"Sardine & avo mash", sub:"omega-3 boost", ing:[
+        {i:"Sardines x 1 can",a:"dry",k:"sardines"},{i:"Avocado x 1 ripe",a:"produce",k:"avocado"},
+        {i:"Lemon x 1",a:"produce",k:"lemon"}
+      ]},
+      { name:"Lentil dosas", sub:"fermented, GF", ing:[
+        {i:"Red lentils x 1 bag (dry)",a:"dry",k:"red lentils"},{i:"Quinoa x 1 bag (dry)",a:"dry",k:"quinoa"},
+        {i:"Spring onions x 1 bunch",a:"produce",k:"spring onions"},{i:"Ghee or coconut oil x 1",a:"dry",k:"ghee"}
+      ]},
+      { name:"Baby pancakes", sub:"banana + egg", ing:[
+        {i:"Bananas x 1 bunch",a:"produce",k:"bananas"},{i:"Eggs x 1 dozen",a:"eggs",k:"eggs"},
+        {i:"Tapioca flour x 1 bag",a:"dry",k:"tapioca flour"},{i:"GF baking powder x 1",a:"dry",k:"gf baking powder"}
+      ]}
+    ]
+  }
+};
+
+var AISLES = ["produce","seafood","meat","eggs","dairy","frozen","bakery","dry","drinks"];
+var AISLE_NAMES = {
+  produce:"Fresh produce", seafood:"Seafood", meat:"Meat", eggs:"Eggs",
+  dairy:"Dairy & fridge", frozen:"Frozen", bakery:"Bakery",
+  dry:"Dry goods & pantry", drinks:"Drinks"
+};
+var CFG = {
+  r:{ color:"var(--rohan)", label:"Rohan", cats:{breakfast:"Breakfast",dinner:"Dinner & Lunch",snacks:"Snacks"} },
+  d:{ color:"var(--divya)", label:"Divya", cats:{breakfast:"Breakfast"} },
+  m:{ color:"var(--mahaen)", label:"Mahaen", cats:{blw:"BLW Meals"} }
+};
+
+var sel = {}, extras = [], weekOff = 0, curP = "all", curC = "all";
+
+// WEEK
+function getWeekStr(off) {
+  var d = new Date(2026,2,30);
+  d.setDate(d.getDate() + off*7);
+  var mn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return d.getDate() + " " + mn[d.getMonth()];
+}
+function updateWeekLbl() { document.getElementById("week-lbl").textContent = getWeekStr(weekOff); }
+document.getElementById("prev-wk").addEventListener("click", function(){ weekOff--; updateWeekLbl(); updateBar(); });
+document.getElementById("next-wk").addEventListener("click", function(){ weekOff++; updateWeekLbl(); updateBar(); });
+
+// PERSON TABS
+document.querySelectorAll(".ptab").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    curP = this.dataset.p; curC = "all";
+    document.querySelectorAll(".ptab").forEach(function(b){
+      b.className = "ptab" + (b.dataset.p === "all" ? "" : "");
+      if (b.dataset.p === "all") b.className = "ptab";
+    });
+    if (curP === "all") {
+      this.className = "ptab p-all";
+    } else {
+      document.querySelectorAll(".ptab").forEach(function(b){ b.className = "ptab"; });
+      this.className = "ptab on-" + curP;
+    }
+    renderCatBar(); renderContent();
+  });
+});
+
+// CAT BAR
+function renderCatBar() {
+  var bar = document.getElementById("cat-bar");
+  var opts = [{id:"all",label:"All"}];
+  if (curP === "r") { opts.push({id:"breakfast",label:"Breakfast"}); opts.push({id:"dinner",label:"Dinner"}); opts.push({id:"snacks",label:"Snacks"}); }
+  else if (curP === "d") { opts.push({id:"breakfast",label:"Breakfast"}); }
+  bar.innerHTML = "";
+  opts.forEach(function(o,i) {
+    var btn = document.createElement("button");
+    btn.className = "ctab" + (i===0?" on":"");
+    btn.textContent = o.label;
+    btn.dataset.c = o.id;
+    btn.addEventListener("click", function() {
+      curC = this.dataset.c;
+      document.querySelectorAll(".ctab").forEach(function(b){ b.classList.remove("on"); });
+      this.classList.add("on");
+      renderContent();
+    });
+    bar.appendChild(btn);
+  });
+}
+
+// RENDER CONTENT
+function getPersons() { return curP === "all" ? ["r","d","m"] : [curP]; }
+function getCats(p) {
+  if (curP !== "all" && curC !== "all") return [curC];
+  return Object.keys(CFG[p].cats);
+}
+function isOn(p,c,i) { return !!sel[p+"::"+c+"::"+i]; }
+function cardCls(p,c,i) { return "mcard" + (isOn(p,c,i) ? " on-"+p : ""); }
+
+var TICK = '<svg class="tick" width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L4 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function renderContent() {
+  var persons = getPersons();
+  var html = "";
+  var first = true;
+
+  persons.forEach(function(p) {
+    var cfg = CFG[p];
+    getCats(p).forEach(function(cat) {
+      var meals = DATA[p] && DATA[p][cat] ? DATA[p][cat] : [];
+      if (!meals.length) return;
+      if (!first) html += '<div class="divider"></div>';
+      first = false;
+      var selC = meals.filter(function(_,i){ return isOn(p,cat,i); }).length;
+      var catLabel = curP === "all" ? cfg.label + " — " + cfg.cats[cat] : cfg.cats[cat];
+      html += '<div class="section-head">';
+      html += '<div class="sdot" style="background:'+cfg.color+'"></div>';
+      html += '<div class="slbl" style="color:'+cfg.color+'">' + catLabel + '</div>';
+      html += '<div class="scnt" id="cnt-'+p+'-'+cat+'">' + selC + "/" + meals.length + '</div>';
+      html += '</div><div class="meal-grid">';
+      meals.forEach(function(m,i) {
+        html += '<div class="'+cardCls(p,cat,i)+'" data-p="'+p+'" data-c="'+cat+'" data-i="'+i+'">';
+        html += '<div class="mcheck">'+TICK+'</div>';
+        html += '<div class="mname">'+m.name+'</div>';
+        html += '<div class="msub">'+m.sub+'</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+    });
+  });
+
+  // Extras
+  html += '<div class="extras-box">';
+  html += '<div class="extras-lbl">Other things to grab</div>';
+  html += '<div class="extras-row"><input class="extras-input" id="extra-inp" type="text" placeholder="nappies, soy sauce…" autocomplete="off" autocorrect="off" autocapitalize="off"><button class="add-btn" id="add-btn">Add</button></div>';
+  html += '<div class="chips" id="chips"></div>';
+  html += '</div>';
+
+  document.getElementById("content").innerHTML = html;
+
+  // Bind card taps
+  document.querySelectorAll(".mcard").forEach(function(card) {
+    card.addEventListener("click", function() {
+      var p = this.dataset.p, c = this.dataset.c, i = parseInt(this.dataset.i);
+      var key = p+"::"+c+"::"+i;
+      sel[key] = !sel[key];
+      if (!sel[key]) delete sel[key];
+      this.className = cardCls(p,c,i);
+      // update count
+      var meals = DATA[p][c];
+      var cnt = meals.filter(function(_,idx){ return !!sel[p+"::"+c+"::"+idx]; }).length;
+      var el = document.getElementById("cnt-"+p+"-"+c);
+      if (el) el.textContent = cnt + "/" + meals.length;
+      updateBar();
+    });
+  });
+
+  // Bind extras
+  var inp = document.getElementById("extra-inp");
+  var addBtn = document.getElementById("add-btn");
+  if (inp) inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){e.preventDefault();addExtra();} });
+  if (addBtn) addBtn.addEventListener("click", addExtra);
+
+  renderChips();
+  updateBar();
+}
+
+// EXTRAS
+function addExtra() {
+  var inp = document.getElementById("extra-inp");
+  if (!inp) return;
+  var v = inp.value.trim(); if (!v) return;
+  extras.push(v); inp.value = "";
+  renderChips(); updateBar();
+}
+function removeExtra(i) { extras.splice(i,1); renderChips(); updateBar(); }
+function renderChips() {
+  var el = document.getElementById("chips"); if (!el) return;
+  el.innerHTML = extras.map(function(e,i){
+    return '<span class="chip">'+e+'<button class="chip-rm" data-i="'+i+'">×</button></span>';
+  }).join("");
+  el.querySelectorAll(".chip-rm").forEach(function(btn){
+    btn.addEventListener("click", function(ev){ ev.stopPropagation(); removeExtra(parseInt(this.dataset.i)); });
+  });
+}
+
+// BUILD LIST TEXT
+function buildList() {
+  var byAisle = {}; AISLES.forEach(function(a){ byAisle[a]=[]; });
+  var seen = {};
+  var meals = { r:{breakfast:[],dinner:[],snacks:[]}, d:{breakfast:[]}, m:{blw:[]} };
+  Object.keys(sel).forEach(function(key) {
+    var parts = key.split("::"), p=parts[0], cat=parts[1], i=parseInt(parts[2]);
+    var meal = DATA[p] && DATA[p][cat] ? DATA[p][cat][i] : null;
+    if (!meal) return;
+    if (meals[p] && meals[p][cat] !== undefined) meals[p][cat].push(meal.name);
+    meal.ing.forEach(function(ing){
+      if (!seen[ing.k]) { seen[ing.k]=true; byAisle[ing.a].push(ing.i); }
+    });
+  });
+  return { byAisle:byAisle, meals:meals };
+}
+
+function buildListText() {
+  var data = buildList();
+  var m = data.meals;
+  var d = new Date(2026,2,30); d.setDate(d.getDate()+weekOff*7);
+  var mn = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var weekStr = d.getDate()+" "+mn[d.getMonth()]+" "+d.getFullYear();
+  var lines = ["Week of "+weekStr+"\n"];
+  if (m.r.breakfast.length) lines.push("Rohan breakfast: "+m.r.breakfast.join(", "));
+  if (m.r.dinner.length) lines.push("Dinner/Lunch: "+m.r.dinner.join(", "));
+  if (m.r.snacks.length) lines.push("Rohan snacks: "+m.r.snacks.join(", "));
+  if (m.d.breakfast.length) lines.push("Divya breakfast: "+m.d.breakfast.join(", "));
+  if (m.m.blw.length) lines.push("Mahaen (BLW): "+m.m.blw.join(", "));
+  lines.push("\nSHOPPING LIST");
+  AISLES.forEach(function(a){
+    if (data.byAisle[a].length) {
+      lines.push("\n"+AISLE_NAMES[a].toUpperCase());
+      data.byAisle[a].forEach(function(item){ lines.push("• "+item); });
+    }
+  });
+  if (extras.length) { lines.push("\nOTHER"); extras.forEach(function(e){ lines.push("• "+e); }); }
+  return lines.join("\n");
+}
+
+// BOTTOM BAR
+function updateBar() {
+  var data = buildList();
+  var total = 0;
+  Object.keys(data.meals).forEach(function(p){
+    Object.keys(data.meals[p]).forEach(function(c){ total += data.meals[p][c].length; });
+  });
+  total += extras.length;
+  var ingTotal = 0;
+  AISLES.forEach(function(a){ ingTotal += data.byAisle[a].length; });
+  ingTotal += extras.length;
+
+  var lbl = document.getElementById("count-lbl");
+  var btn = document.getElementById("copy-btn");
+  var preview = document.getElementById("list-preview");
+
+  if (total === 0) {
+    lbl.innerHTML = "Tap meals to build your list";
+    btn.className = "copy-btn off";
+    btn.textContent = "Copy shopping list";
+    preview.classList.remove("visible");
+    preview.textContent = "";
+  } else {
+    lbl.innerHTML = "<b>"+total+"</b> meal"+(total!==1?"s":"")+" &nbsp;·&nbsp; <b>"+ingTotal+"</b> item"+(ingTotal!==1?"s":"")+" to grab";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy shopping list";
+    var listText = buildListText();
+    preview.textContent = listText;
+    preview.classList.add("visible");
+  }
+}
+
+// COPY
+document.getElementById("copy-btn").addEventListener("click", function() {
+  if (this.classList.contains("off")) return;
+  var text = buildListText();
+  var btn = this;
+  // Try modern clipboard API first
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = "✓ Copied!";
+      btn.className = "copy-btn copied";
+      setTimeout(function(){ btn.textContent = "Copy shopping list"; btn.className = "copy-btn"; }, 2500);
+    }).catch(function() { fallbackCopy(text, btn); });
+  } else {
+    fallbackCopy(text, btn);
+  }
+});
+
+function fallbackCopy(text, btn) {
+  // iOS Safari fallback using textarea
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "0";
+  ta.style.top = "0";
+  ta.style.opacity = "0";
+  ta.style.fontSize = "16px"; // prevents iOS zoom
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  // iOS requires selecting the range manually
+  var range = document.createRange();
+  range.selectNodeContents(ta);
+  var s = window.getSelection();
+  s.removeAllRanges();
+  s.addRange(range);
+  ta.setSelectionRange(0, 999999);
+  try {
+    document.execCommand("copy");
+    btn.textContent = "✓ Copied!";
+    btn.className = "copy-btn copied";
+    setTimeout(function(){ btn.textContent = "Copy shopping list"; btn.className = "copy-btn"; }, 2500);
+  } catch(e) {
+    btn.textContent = "Select text above to copy";
+  }
+  document.body.removeChild(ta);
+}
+
+// INIT
+updateWeekLbl();
+document.querySelector(".ptab[data-p='all']").className = "ptab p-all";
+renderCatBar();
+renderContent();
+</script>
+</body>
+</html>
